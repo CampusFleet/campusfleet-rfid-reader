@@ -1,0 +1,10 @@
+# CampusFleet RFID reader, 4 MB flash. Two app slots so updates over Wi-Fi can be added later without re-partitioning.
+# Offsets are fixed: the release manifest and the setup screens write bootloader.bin at 0x1000,
+# partition-table.bin at 0x8000, ota_data_initial.bin at 0x1d000 and the app at 0x20000.
+# Name,     Type, SubType,  Offset,   Size
+nvs,        data, nvs,      0x9000,   0x14000,
+otadata,    data, ota,      0x1d000,  0x2000,
+phy_init,   data, phy,      0x1f000,  0x1000,
+ota_0,      app,  ota_0,    0x20000,  0x1E0000,
+ota_1,      app,  ota_1,    0x200000, 0x1E0000,
+coredump,   data, coredump, 0x3E0000, 0x10000,
