@@ -1,0 +1,44 @@
+menu "CampusFleet RFID reader"
+
+    comment "Pins (keep in sync with docs/WIRING.md and the platform's src/lib/rfid-reader/shared/wiring.ts)"
+
+    config CF_RC522_SDA_GPIO
+        int "RC522 SDA (SPI chip select)"
+        range 0 39
+        default 5
+
+    config CF_RC522_SCK_GPIO
+        int "RC522 SCK"
+        range 0 39
+        default 18
+
+    config CF_RC522_MOSI_GPIO
+        int "RC522 MOSI"
+        range 0 39
+        default 23
+
+    config CF_RC522_MISO_GPIO
+        int "RC522 MISO"
+        range 0 39
+        default 19
+
+    config CF_RC522_RST_GPIO
+        int "RC522 RST (-1 = not connected, soft reset)"
+        range -1 39
+        default 22
+
+    config CF_LED_GPIO
+        int "Status LED (-1 = none)"
+        range -1 39
+        default 2
+        help
+            GPIO 2 is the blue LED on most ESP32 DevKit boards.
+
+    config CF_BUZZER_GPIO
+        int "Buzzer module I/O (-1 = none)"
+        range -1 39
+        default 4
+        help
+            Optional 3-pin active buzzer module (VCC, GND, I/O). Nothing breaks when it is not fitted.
+
+endmenu
