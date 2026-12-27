@@ -8,7 +8,8 @@
 
 typedef enum {
     FEEDBACK_READ,     /* card read: short beep */
-    FEEDBACK_OK,       /* boarded (or already boarded): LED on, two beeps */
+    FEEDBACK_OK,       /* boarded: LED on, two beeps */
+    FEEDBACK_ALREADY,  /* already used on this trip: LED on, three short beeps (conductor checks the ID card) */
     FEEDBACK_SAVED,    /* no network: tap saved, sent later */
     FEEDBACK_REFUSED,  /* wrong bus, no booking, unknown card, switched off */
 } feedback_t;

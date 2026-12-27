@@ -1,4 +1,4 @@
-# Host tests for components/cf_setup (frames, messages, HPKE, signatures) against the platform's vectors.
+# Host tests for components/cf_setup (frames, messages, HPKE, signatures, outcome feedback) against the platform's vectors.
 #   cmake -S test/host -B test/host/build && cmake --build test/host/build && ctest --test-dir test/host/build --output-on-failure
 # mbedTLS: the copy inside ESP-IDF ($IDF_PATH, the exact version the firmware uses), else Mbed TLS 3.6 from GitHub.
 cmake_minimum_required(VERSION 3.16)
@@ -30,6 +30,7 @@ add_executable(cf_setup_tests
     "${ROOT}/components/cf_setup/cf_frame.c"
     "${ROOT}/components/cf_setup/cf_msg.c"
     "${ROOT}/components/cf_setup/cf_crypto.c"
+    "${ROOT}/components/cf_setup/cf_outcome.c"
     "${CMAKE_CURRENT_BINARY_DIR}/vectors.h"
 )
 target_include_directories(cf_setup_tests PRIVATE "${ROOT}/components/cf_setup/include" "${CMAKE_CURRENT_BINARY_DIR}")
