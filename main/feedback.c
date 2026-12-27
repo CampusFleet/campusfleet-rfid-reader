@@ -54,6 +54,16 @@ static void play(feedback_t f)
         gap(600);
         led(0);
         break;
+    case FEEDBACK_ALREADY:
+        led(1);
+        for (int i = 0; i < 3; i++) {
+            if (i) gap(90);
+            pulse(1, 1, 70);
+            led(1);
+        }
+        gap(600);
+        led(0);
+        break;
     case FEEDBACK_SAVED:
         pulse(1, 1, 150);
         gap(200);

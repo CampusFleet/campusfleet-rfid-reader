@@ -1,4 +1,8 @@
 # Changelog
+## 1.1.0
+- New feedback for `ALREADY` (card already used on this trip): LED on and three short beeps, so the conductor checks
+  the ID card. `BOARDED` keeps LED on and two beeps. Before, both played the same pattern.
+- The outcome → feedback mapping moved to `components/cf_setup` (`cf_outcome`) and is covered by the host tests.
 
 ## 1.0.0
 

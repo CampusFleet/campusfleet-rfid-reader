@@ -155,8 +155,9 @@ Body (no taps = heartbeat, every 30 s; taps are sent at once, up to 20 per repor
 `uid` = uppercase hex of the card UID (4, 7 or 10 bytes); `at` = unix ms of the tap on the reader's clock. Taps made
 while the clock was not valid get their time once it is (same boot only); others are dropped.
 
-Answer `200 { success, serverTime, busNumber, results: [{ seq, outcome }] }`. Outcomes: `BOARDED`, `ALREADY` (LED on,
-two beeps when the rider is still there), `WRONG_BUS`, `NO_RIDE`, `UNKNOWN_CARD`, `SUSPENDED`, `OFF` (RFID off for
+Answer `200 { success, serverTime, busNumber, results: [{ seq, outcome }] }`. Outcomes: `BOARDED` (LED on,
+two beeps when the rider is still there), `ALREADY` (already used on this trip: LED on, three short beeps, the
+conductor checks the ID card; firmware 1.1.0+), `WRONG_BUS`, `NO_RIDE`, `UNKNOWN_CARD`, `SUSPENDED`, `OFF` (RFID off for
 this bus in Transit settings), `STALE` (older than 12 h or from the future): the reader removes the tap. `ERROR`: keep
 it and send it again. The bus is always the reader's bus on the server; the body cannot choose a bus or a student.
 

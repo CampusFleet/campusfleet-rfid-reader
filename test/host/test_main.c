@@ -10,6 +10,7 @@
 #include "cf_crypto.h"
 #include "cf_frame.h"
 #include "cf_msg.h"
+#include "cf_outcome.h"
 #include "vectors.h"
 
 static int failures;
@@ -183,6 +184,14 @@ static void test_signature(void)
     CHECK(rc == CF_CRYPTO_OK && strcmp(sig, SIG_SIGNATURE) == 0);
 }
 
+static void test_outcome_feedback(void)
+{
+    CHECK(cf_outcome_feedback("BOARDED") == CF_OUTCOME_FEEDBACK_OK);
+    CHECK(cf_outcome_feedback("ALREADY") == CF_OUTCOME_FEEDBACK_ALREADY);
+    const char *refused[] = {"WRONG_BUS", "NO_RIDE", "UNKNOWN_CARD", "SUSPENDED", "OFF", "STALE", "ERROR", "", "boarded", "BOARDED "};
+    for (size_t i = 0; i < sizeof refused / sizeof refused[0]; i++) CHECK(cf_outcome_feedback(refused[i]) == CF_OUTCOME_FEEDBACK_REFUSED);
+    CHECK(cf_outcome_feedback(NULL) == CF_OUTCOME_FEEDBACK_REFUSED);
+}
 int main(void)
 {
     test_base64_and_crc();
@@ -191,6 +200,7 @@ int main(void)
     test_hpke_rfc();
     test_envelope();
     test_signature();
+    test_outcome_feedback();
     if (failures) {
         fprintf(stderr, "%d of %d checks failed\n", failures, checks);
         return 1;

@@ -14,6 +14,7 @@
 
 #include "cf_bytes.h"
 #include "cf_crypto.h"
+#include "cf_outcome.h"
 #include "clock.h"
 #include "config.h"
 #include "feedback.h"
@@ -98,8 +99,14 @@ static int build_body(char *out, size_t cap, const tap_t *taps, int n)
 
 static feedback_t feedback_for(const char *outcome)
 {
-    if (!strcmp(outcome, "BOARDED") || !strcmp(outcome, "ALREADY")) return FEEDBACK_OK;
-    return FEEDBACK_REFUSED;
+    switch (cf_outcome_feedback(outcome)) {
+    case CF_OUTCOME_FEEDBACK_OK:
+        return FEEDBACK_OK;
+    case CF_OUTCOME_FEEDBACK_ALREADY:
+        return FEEDBACK_ALREADY;
+    default:
+        return FEEDBACK_REFUSED;
+    }
 }
 
 /*
